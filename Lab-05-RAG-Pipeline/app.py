@@ -5,6 +5,9 @@ import streamlit as st
 
 from ingest import ingest_pdf, list_documents
 from rag_pipeline import ask_university
+from advanced_rag import ask_advanced
+from rag_pipeline import ask_university
+from advanced_rag import ask_advanced
 
 st.set_page_config(
     page_title="University AI Assistant",
@@ -384,6 +387,12 @@ def render_sources(sources):
         unsafe_allow_html=True,
     )
 
+def render_steps(steps):
+    if steps:
+        with st.expander("Retrieval steps"):
+            for s in steps:
+                st.markdown("- " + s)
+
 
 if "messages" not in st.session_state:
     st.session_state.messages = []
@@ -399,6 +408,14 @@ with st.sidebar:
         "<div class='side-note'>Documents the assistant uses to answer.</div>",
         unsafe_allow_html=True,
     )
+
+    st.markdown("<div class='side-section'>Retrieval settings</div>", unsafe_allow_html=True)
+    use_advanced = st.toggle("Advanced RAG (Lecture 5)", value=True)
+    opt_hybrid = st.checkbox("Hybrid search (BM25 + dense)", value=True, disabled=not use_advanced)
+    opt_expansion = st.checkbox("Query expansion", value=False, disabled=not use_advanced)
+    opt_hyde = st.checkbox("HyDE", value=False, disabled=not use_advanced)
+    opt_multihop = st.checkbox("Multi-hop retrieval", value=False, disabled=not use_advanced)
+    opt_compression = st.checkbox("Contextual compression", value=True, disabled=not use_advanced)
 
     total_size = sum(doc.stat().st_size for doc in documents)
     st.markdown(
@@ -540,6 +557,8 @@ for message in st.session_state.messages:
         st.markdown(message["content"])
         render_sources(message.get("sources", []))
 
+        render_steps(message.get("steps", []))
+
 question = st.chat_input(
     "Ask a question about the university..."
 ) or suggested
@@ -561,16 +580,27 @@ if st.session_state.pop("pending", False):
     with st.chat_message("assistant", avatar=ASSISTANT_AVATAR):
         with st.spinner("Searching university documents..."):
             try:
-                result = ask_university(question)
+                if use_advanced:
+                    result = ask_advanced(
+                        question,
+                        hybrid=opt_hybrid,
+                        expansion=opt_expansion,
+                        hyde=opt_hyde,
+                        multihop=opt_multihop,
+                        compression=opt_compression,
+                    )
+                else:
+                    result = ask_university(question)
 
                 st.markdown(result["answer"])
                 render_sources(result["sources"])
+                render_steps(result.get("steps", []))
 
                 st.session_state.messages.append({
                     "role": "assistant",
                     "content": result["answer"],
-                    "sources": result["sources"]
+                    "sources": result["sources"],
+                    "steps": result.get("steps", []),
                 })
-
-            except Exception as e:
-                st.error(f"Error: {e}", icon=":material/error:")
+            except Exception as exc:
+                st.error(f"Sorry, I couldn't answer that question: {exc}")
