@@ -3,3 +3,11 @@ __pycache__/
 .ipynb_checkpoints/
 .env
 data/
+
+rag_env/
+chroma_db/
+
+rag_env/
+chroma_db/
+chroma_crag/
+uploads/
