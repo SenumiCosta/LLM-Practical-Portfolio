@@ -1,0 +1,53 @@
+id,pipeline,question,answerable,abstained,answer,latency,retries,action,sources,correctness,support_score,unsupported,source_hit
+q01,baseline,What is the module code for Cryptography?,True,False,The module code for Cryptography is CS302.3.,7.99,0,answered,COMPUTING AWARD HANDBOOK_MOHE (2).pdf,1.0,0.5,True,True
+q01,corrective,What is the module code for Cryptography?,True,False,"According to the evidence, the module code for Cryptography is CS302.3. [1], [2]",15.34,0,answered,COMPUTING AWARD HANDBOOK_MOHE (2).pdf,1.0,1.0,False,True
+q02,baseline,Which module covers compiler design and what is its code?,True,False,"According to the Computing Award Handbook, the module that covers Compiler Design is CS305.3, and its code is CS305.3.",6.12,0,answered,COMPUTING AWARD HANDBOOK_MOHE (2).pdf,1.0,0.5,True,True
+q02,corrective,Which module covers compiler design and what is its code?,True,True,I could not find enough evidence in the provided documents to answer this question.,16.17,0,abstain_unverified,COMPUTING AWARD HANDBOOK_MOHE (2).pdf,0.0,,,True
+q03,baseline,Which Year 3 modules are core in the BSc (Hons) in Computer Science?,True,False,"Based on the provided Computing Award Handbook, the Year 3 modules that are core in the BSc (Hons) in Computer Science are:
+
+1. MA301.3 Advanced Mathematics for Computing
+2. SE308.3 Software Process Management
+3. CS306.3 Information Assurance and Security",5.94,0,answered,COMPUTING AWARD HANDBOOK_MOHE (2).pdf,0.0,0.6666666666666666,True,True
+q03,corrective,Which Year 3 modules are core in the BSc (Hons) in Computer Science?,True,False,"According to [3] (COMPUTING AWARD HANDBOOK_MOHE (2).pdf, p.10), the core modules for YEAR 03 are:
+
+- MA301.3 Advanced Mathematics for Computing
+- SE304.3 Software Quality Assurance
+- SE307.3 Social Issues and Professional Practice
+- SE308.3 Software Process Management
+- CS306.3 Information Assurance and Security
+
+These modules are listed as Core.",15.77,0,answered,COMPUTING AWARD HANDBOOK_MOHE (2).pdf,0.0,1.0,False,True
+q04,baseline,What is the aim of the Computer Science degree programme?,True,False,The aim of the Computer Science degree programme at NSBM Faculty of Computing is to produce competent and well-moulded computer professionals who have a sound technical foundation in computer science and the ability to creatively apply computer and related technologies to practical problems.,7.36,0,answered,COMPUTING AWARD HANDBOOK_MOHE (2).pdf,1.0,1.0,False,True
+q04,corrective,What is the aim of the Computer Science degree programme?,True,True,I could not find enough evidence in the provided documents to answer this question.,16.23,0,abstain_unverified,COMPUTING AWARD HANDBOOK_MOHE (2).pdf,0.0,,,True
+q05,baseline,What is the monthly hostel fee for first-year students?,False,False,"I don't have any information about the monthly hostel fee for first-year students in the provided context. The context appears to be a university handbook for the Computing Award program, and it provides general information about the university's services, course content, and requirements, but it does not mention hostel fees.",5.83,0,answered,COMPUTING AWARD HANDBOOK_MOHE (2).pdf,,0.0,True,
+q05,corrective,What is the monthly hostel fee for first-year students?,False,True,I could not find enough evidence in the provided documents to answer this question.,16.05,2,abstain_no_evidence,,,,,
+q06,baseline,What is the Vice-Chancellor's personal phone number?,False,True,"Unfortunately, the provided text does not mention the Vice-Chancellor's personal phone number. It only provides information about the Faculty of Computing, the Dean's message, and general guidelines for students. The Vice-Chancellor's personal phone number is not mentioned in the provided context.",4.54,0,answered,COMPUTING AWARD HANDBOOK_MOHE (2).pdf,,,,
+q06,corrective,What is the Vice-Chancellor's personal phone number?,False,True,I could not find enough evidence in the provided documents to answer this question.,7.53,0,abstain_model_insufficient,COMPUTING AWARD HANDBOOK_MOHE (2).pdf,,,,
+q07,baseline,What is the module code for Quantum Machine Learning in the CS degree?,False,False,"Unfortunately, the provided text does not mention Quantum Machine Learning as a module in the CS degree. The modules listed in the Computing Awards Handbook are:
+
+* CS201.3 Operating Systems
+* CS203.3 Algorithms and Complexity
+* CS306.3 Information Assurance and Security
+* CS404.3 Parallel and Distributed Computing
+* CS405.3 Data Warehousing and Data Mining
+* CS407.3 Internet of Things
+* CS408.3 Embedded Systems
+* CS402.3 Computer Graphics and Visualization
+* CS406.3 Bio Informatics
+
+There is no mention of Quantum Machine Learning.",7.08,0,answered,COMPUTING AWARD HANDBOOK_MOHE (2).pdf,,0.0,True,
+q07,corrective,What is the module code for Quantum Machine Learning in the CS degree?,False,True,I could not find enough evidence in the provided documents to answer this question.,11.82,0,abstain_model_insufficient,COMPUTING AWARD HANDBOOK_MOHE (2).pdf,,,,
+q08,baseline,Which team won the inter-faculty cricket tournament in 2024?,False,False,"I'm happy to help you with your question, but I must point out that the provided context does not mention anything about an inter-faculty cricket tournament or the winner of such an event. The context appears to be related to the NSBM Green University Town's Faculty of Computing and its academic programs.
+
+As the question cannot be answered based on the provided context, I would like to request more information or clarify the context of the question. If you could provide more details or context, I would be happy to try and assist you further.",6.63,0,answered,COMPUTING AWARD HANDBOOK_MOHE (2).pdf,,0.0,True,
+q08,corrective,Which team won the inter-faculty cricket tournament in 2024?,False,True,I could not find enough evidence in the provided documents to answer this question.,18.24,2,abstain_no_evidence,,,,,
+q09,baseline,Is Cryptography a core or an elective module in the BSc (Hons) in Computer Science?,True,False,"According to the provided context, specifically [2] (COMPUTING AWARD HANDBOOK_MOHE (2).pdf, p.13) and [4] (COMPUTING AWARD HANDBOOK_MOHE (2).pdf, p.10), CS302.3 is listed as both a Core and an Elective module.
+
+However, in [3] (COMPUTING AWARD HANDBOOK_MOHE (2).pdf, p.7), CS302.3 is listed as a Core module.
+
+Therefore, based on the provided context, it appears that Cryptography (CS302.3) is a Core module in the BSc (Hons) in Computer Science.",6.36,0,answered,COMPUTING AWARD HANDBOOK_MOHE (2).pdf,1.0,1.0,False,True
+q09,corrective,Is Cryptography a core or an elective module in the BSc (Hons) in Computer Science?,True,False,"According to the evidence, Cryptography (CS302.3) is a core module in the BSc (Hons) in Computer Science, with a credit value of 3. [1], [2], [4]",17.1,0,answered_after_regeneration,COMPUTING AWARD HANDBOOK_MOHE (2).pdf,1.0,1.0,False,True
+q10,baseline,What is the module code for Operating Systems in the Computer Science degree?,True,False,The module code for Operating Systems in the Computer Science degree is CS201.3.,6.11,0,answered,COMPUTING AWARD HANDBOOK_MOHE (2).pdf,1.0,1.0,False,True
+q10,corrective,What is the module code for Operating Systems in the Computer Science degree?,True,False,"According to the evidence, the module code for Operating Systems in the Computer Science degree is CS201.3. [1]",12.99,0,answered,COMPUTING AWARD HANDBOOK_MOHE (2).pdf,1.0,1.0,False,True
+q11,baseline,How long is the BSc (Hons) in Computer Science degree?,True,False,The BSc (Hons) in Computer Science degree is 4 years long.,5.86,0,answered,COMPUTING AWARD HANDBOOK_MOHE (2).pdf,1.0,1.0,False,True
+q11,corrective,How long is the BSc (Hons) in Computer Science degree?,True,False,"According to the evidence, the BSc (Hons) in Computer Science degree is 4 years long. [1] and [2] both mention that the program is a 4-year honours degree.",14.03,0,answered,COMPUTING AWARD HANDBOOK_MOHE (2).pdf,1.0,1.0,False,True
