@@ -1,4 +1,5 @@
 import time
+import os
 import subprocess
 from datetime import datetime
 import pyautogui
@@ -70,15 +71,54 @@ def get_system_info() -> str:
         f"Total RAM: {ram_gb} GB"
     )
 
+@tool
+def search_files(directory: str, keyword: str) -> str:
+    """Search for files matching a name or extension (like .pdf) in a folder."""
+    if not os.path.exists(directory):
+        return f"Folder not found: {directory}"
+
+    matches = []
+    for root, _, files in os.walk(directory):
+        for f in files:
+            if keyword.lower() in f.lower():
+                matches.append(os.path.join(root, f))
+        if len(matches) >= 20:
+            break
+
+    if not matches:
+        return f"No files matching '{keyword}' found in {directory}"
+    return "\n".join(matches[:20])
+
+
+@tool
+def create_text_file(directory: str, filename: str, content: str) -> str:
+    """Create a text file with the given filename and content inside a folder."""
+    os.makedirs(directory, exist_ok=True)
+    full_path = os.path.join(directory, filename)
+    with open(full_path, "w", encoding="utf-8") as f:
+        f.write(content)
+    return f"Created file at {full_path}"
+
 
 llm = ChatOllama(model="llama3.2:3b", temperature=0)
-tools = [open_calculator, get_date_time, open_notepad, get_system_info]
+tools = [
+    open_calculator,
+    get_date_time,
+    open_notepad,
+    get_system_info,
+    search_files,
+    create_text_file,
+]
 tool_map = {t.name: t for t in tools}
 llm_with_tools = llm.bind_tools(tools)
 
 system_msg = SystemMessage(
-    content="You are a helpful Windows assistant. Always use the matching tool when needed."
+    content=(
+        "You are a Windows assistant. Directly invoke the matching tool for the user's request. "
+        "Never print JSON examples or explain how to call a tool in text."
+    )
 )
+
 
 
 
