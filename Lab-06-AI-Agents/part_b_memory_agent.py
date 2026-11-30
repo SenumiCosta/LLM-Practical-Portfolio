@@ -2,6 +2,10 @@ import sqlite3
 from langchain_ollama import ChatOllama
 from langchain_core.tools import tool
 from langchain_core.messages import SystemMessage, HumanMessage, AIMessage, ToolMessage
+import subprocess
+import time
+import pyautogui
+import pygetwindow as gw
 
 DB_PATH = "student_memory.db"
 
@@ -33,6 +37,31 @@ def get_all_memories():
     conn.close()
     return [r[0] for r in rows]
 
+@tool
+def open_calculator(expression: str) -> str:
+    """Open Windows Calculator and calculate a math expression like 12*8."""
+    clean_expr = expression.replace("x", "*").replace("×", "*").replace(" ", "")
+    subprocess.Popen("calc.exe")
+    time.sleep(1.5)
+
+    windows = gw.getWindowsWithTitle("Calculator")
+    if windows:
+        try:
+            windows[0].activate()
+            time.sleep(0.5)
+        except Exception:
+            pass
+
+    pyautogui.press("escape")
+    pyautogui.write(clean_expr, interval=0.1)
+    pyautogui.press("enter")
+
+    try:
+        ans = eval(clean_expr, {"__builtins__": None}, {})
+        return f"Entered {clean_expr} in Windows Calculator. Result = {ans}"
+    except Exception:
+        return f"Entered {clean_expr} in Windows Calculator."
+
 
 @tool
 def search_student_memory(query: str) -> str:
@@ -47,22 +76,38 @@ def search_student_memory(query: str) -> str:
 
 
 llm = ChatOllama(model="llama3.2:3b", temperature=0)
-tools = [search_student_memory]
+tools = [open_calculator, search_student_memory]
 tool_map = {t.name: t for t in tools}
 llm_with_tools = llm.bind_tools(tools)
 
 system_msg = SystemMessage(
     content=(
-        "You are a student AI assistant with memory. "
-        "Use search_student_memory when the user asks about previously saved personal details. "
-        "Never print raw JSON tool examples."
+        "You are a student AI assistant with short-term and long-term memory. "
+        "Use open_calculator for math. Use search_student_memory when the user asks "
+        "about themselves (name, degree, preferences). Never print raw JSON tool examples."
     )
 )
 
 chat_history = []
 
 
+def extract_and_save_memory(user_text: str):
+    prompt = (
+        "If the user message shares a personal fact (name, degree, subject, interest), "
+        "write that fact in one short sentence (e.g. 'User's name is Alex.'). "
+        "If there is no personal fact to remember, reply only: NONE\n\n"
+        f"User message: {user_text}"
+    )
+    res = llm.invoke(prompt).content.strip()
+    if res.upper() != "NONE" and len(res) < 120:
+        save_memory(res)
+        print(f"[MEMORY SAVED] {res}")
+    else:
+        print("[MEMORY] No new info to save.")
+
+
 def run_agent(user_input: str):
+    extract_and_save_memory(user_input)
     messages = [system_msg] + chat_history[-6:] + [HumanMessage(content=user_input)]
     response = llm_with_tools.invoke(messages)
     messages.append(response)
