@@ -5,7 +5,7 @@ In this lab I built a local RAG assistant that answers questions from university
 
 ## Architecture
 
-([screenshots/architecture.png])
+[screenshots/architecture.png]
 
 
 
@@ -67,7 +67,7 @@ python evaluation/run_eval.py
 | False Abstention | 0.000 | 0.286 |
 | Avg Latency | 6.3 s | 14.7 s |
 
-([results/comparison.png])
+[results/comparison.png]
 
 > **Note:** Anyone can upload and test any PDF directly from the Streamlit sidebar. The benchmark in `evaluation/dataset.jsonl` was evaluated on the University Student Handbook and Week 5 Lecture Notes PDFs included in (Lab-05-RAG-Pipeline/evaluation/supporting_docs/)
 
