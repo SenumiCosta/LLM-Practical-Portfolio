@@ -69,7 +69,6 @@ def ingest_pdf(uploaded_file):
         # Load PDF
         loader = PyMuPDFLoader(str(pdf_path))
         documents = loader.load()
-        documents = loader.load()
         documents = clean_pages(documents)
 
         # Split into chunks
