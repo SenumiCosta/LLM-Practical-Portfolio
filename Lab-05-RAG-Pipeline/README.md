@@ -5,6 +5,9 @@ In this lab I built a local RAG assistant that answers questions from university
 
 ## Architecture
 
+```markdown [screenshots/architecture.png] ``` 
+```markdown [results/comparison.png] ```
+
 
 ## Tools Used
 - Ollama (`llama3.2:3b`, `qwen3-embedding:0.6b`)
