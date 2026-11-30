@@ -6,7 +6,7 @@ In this lab I built a local RAG assistant that answers questions from university
 ## Architecture
 
 [screenshots/architecture.png]  
- [results/comparison.png] 
+
 
 
 ## Tools Used
