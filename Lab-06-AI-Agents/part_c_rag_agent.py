@@ -1,3 +1,10 @@
+from langchain_core.messages import SystemMessage, HumanMessage, AIMessage, ToolMessage
+from part_b_memory_agent import (
+    init_db,
+    open_calculator,
+    search_student_memory,
+    extract_and_save_memory,
+)
 import os
 from langchain_ollama import ChatOllama, OllamaEmbeddings
 from langchain_chroma import Chroma
@@ -31,21 +38,27 @@ def search_university_knowledge(query: str) -> str:
 
 
 llm = ChatOllama(model="llama3.2:3b", temperature=0)
-tools = [search_university_knowledge]
+tools = [open_calculator, search_student_memory, search_university_knowledge]
 tool_map = {t.name: t for t in tools}
 llm_with_tools = llm.bind_tools(tools)
 
 system_msg = SystemMessage(
     content=(
-        "You are a University AI Agent. "
-        "Always call search_university_knowledge for questions about courses, modules, or handbook rules. "
-        "Never print raw JSON examples."
+        "You are a University AI Agent with three tools: "
+        "1) open_calculator for math, "
+        "2) search_student_memory for user personal info, "
+        "3) search_university_knowledge for university courses, modules, and handbook rules. "
+        "Always call the right tool directly and never print raw JSON examples."
     )
 )
 
+chat_history = []
+
 
 def run_agent(user_input: str):
-    messages = [system_msg, HumanMessage(content=user_input)]
+    extract_and_save_memory(user_input)
+
+    messages = [system_msg] + chat_history[-6:] + [HumanMessage(content=user_input)]
     response = llm_with_tools.invoke(messages)
     messages.append(response)
 
@@ -57,13 +70,18 @@ def run_agent(user_input: str):
             result = tool_map[name].invoke(args)
             print(f"[TOOL RESULT] {str(result)[:300]}...")
             messages.append(ToolMessage(content=str(result), tool_call_id=call["id"]))
-        return llm_with_tools.invoke(messages).content
+        final_text = llm_with_tools.invoke(messages).content
+    else:
+        final_text = response.content
 
-    return response.content
+    chat_history.append(HumanMessage(content=user_input))
+    chat_history.append(AIMessage(content=final_text))
+    return final_text
 
 
 if __name__ == "__main__":
-    print(" RAG AGENT (PART C )")
+    init_db()
+    print("=== RAG-POWERED UNIVERSITY AI AGENT (PART C) ===")
     print(f"Connected ChromaDB: {CHROMA_DIR}\nType 'exit' to quit\n")
     while True:
         q = input("You: ").strip()
