@@ -7,3 +7,7 @@ rag_env/
 chroma_db/
 chroma_crag/
 uploads/
+
+*.db
+credentials.json
+token.json
