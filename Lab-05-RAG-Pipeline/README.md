@@ -64,6 +64,8 @@ python evaluation/run_eval.py
 | False Abstention | 0.000 | 0.286 |
 | Avg Latency | 6.3 s | 14.7 s |
 
+```markdown [screenshots/architecture.png] ``` 
+```markdown [results/comparison.png] ```
 
 
 ### Screenshots
