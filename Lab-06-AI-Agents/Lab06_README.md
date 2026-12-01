@@ -81,7 +81,7 @@ Additional tool screenshots in `screenshots/`: `date and time tool.png`, `Notepa
 
 ### Part D – Google Calendar Agent
 
-<img src="screenshots/05_part_d_calendar.png" alt="Part D Google Calendar Agent" width="90%">
+<img src="screenshots/Google Calender create event.png" alt="Part D Google Calendar Agent" width="90%">
 
 ## Observations
 
