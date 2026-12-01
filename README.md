@@ -1,28 +1,23 @@
-# LLM Practical Portfolio
-PUSL3205 Large Language Models and Generative AI: laboratory portfolio
+# PUSL3205: Large Language Models and Generative AI — Practical Portfolio
 
-| Lab | Title | Folder |
-|---|---|---|
-| 01 | Sentiment Analysis Using Traditional ML | [Lab-01-Machine-Learning](Lab-01-Machine-Learning/) |
-| 02 | LLMs in Everyday Life | coming soon |
-| 03 | Tiny Transformer | coming soon |
-| 04 | Fine-Tuning | coming soon |
-| 05 | RAG Pipeline | coming soon |
-| 06 | AI Agents | coming soon |
+Individual practical portfolio for **PUSL3205 (Large Language Models and Generative AI)**.
 
-## Setup
-    py -3.10 -m venv .venv
-    .\.venv\Scripts\Activate.ps1
-    pip install -r requirements.txt
+## Repository Structure
 
+| Lab | Topic | Status | Folder |
+|---|---|---|---|
+| Lab 01 | Sentiment Analysis Using Traditional Machine Learning | Completed | [Lab-01-Machine-Learning/](https://www.google.com/search?q=Lab-01-Machine-Learning/) |
+| Lab 02 | LLMs in Everyday Life (Group Activity) | Completed (Live in-class presentation) | — |
+| Lab 03 | Developing a Tiny Transformer Language Model | Completed | [Lab-03-Tiny-Transformer/](https://www.google.com/search?q=Lab-03-Tiny-Transformer/) |
+| Lab 04 | Fine-Tuning an LLM Using LoRA / QLoRA | Completed | [Lab-04-Fine-Tune/](https://www.google.com/search?q=Lab-04-Fine-Tune/) |
+| Lab 05 | University RAG Pipeline, Advanced Retrieval & Corrective RAG | Completed | [Lab-05-RAG-Pipeline/](https://www.google.com/search?q=Lab-05-RAG-Pipeline/) |
+| Lab 06 | Building Tool-Using AI Agents with Ollama | Completed | [Lab-06-AI-Agents/](https://www.google.com/search?q=Lab-06-AI-Agents/) |
+| Reflection | End-of-Module Practical Reflection | Completed | [`Final-Reflection.md`](Final-Reflection.md) |
 
-| 04 | Fine-Tuning with LoRA/QLoRA | [Lab-04-Fine-Tune](Lab-04-Fine-Tune/) |
+## Environment & Setup
+- Python 3.10 / 3.12 virtual environments (see `requirements.txt` in root and lab folders)
+- Local LLM inference via **Ollama** (`llama3.2:3b`, `qwen3-embedding:0.6b`)
+- Fine-tuning experiments run on Google Colab (T4 GPU)
 
-## Observations
-- QLoRA trained only 1.75% of the parameters in 46 s with under 1 GB of GPU memory.
-- The base model made up answers instead of saying it didn't know.
-- The fine-tuned model learned the style and some facts, but mixed up others and invented new details.
-- Loss of 0.064 on 36 examples shows overfitting.
-- Neither model handled Sinhala.
-- The keyword metric gave some false positives, so manual checking was needed.
-- Challenges: the T4 does not support bfloat16 operations, which caused two training errors. Loading the model in float32 and turning off fp16 fixed it.
+## Academic Integrity & Generative AI Declaration
+Generative AI tools were used in an assistive capacity in line with the PUSL3205 assessment brief (A2 – Planning & Structuring, A4 – Research Assistance, A5 – Language Refinement, and A8 – Technical Guidance & Debugging Support). All code, experiments, and observations were tested, verified, and documented individually.
