@@ -60,18 +60,45 @@ def check_today_schedule() -> str:
     return "\n".join(lines)
 
 
+@tool
+def create_calendar_event(
+    title: str,
+    date: str,
+    start_time: str,
+    duration_minutes: int = 60,
+) -> str:
+    """Create a new Google Calendar event.
+    date must be YYYY-MM-DD (e.g. 2026-12-02).
+    start_time must be 24-hour HH:MM (e.g. 10:00 or 14:30).
+    """
+    service = get_calendar_service()
+    start_dt = datetime.strptime(f"{date} {start_time}", "%Y-%m-%d %H:%M").replace(tzinfo=SL_TZ)
+    end_dt = start_dt + timedelta(minutes=duration_minutes)
+
+    event_body = {
+        "summary": title,
+        "start": {"dateTime": start_dt.isoformat(), "timeZone": "Asia/Colombo"},
+        "end": {"dateTime": end_dt.isoformat(), "timeZone": "Asia/Colombo"},
+    }
+    created = service.events().insert(calendarId="primary", body=event_body).execute()
+    return f"Created event '{title}' on {date} at {start_time} (Link: {created.get('htmlLink')})"
+
 llm = ChatOllama(model="llama3.2:3b", temperature=0)
-tools = [check_today_schedule]
+tools = [check_today_schedule, create_calendar_event]
 tool_map = {t.name: t for t in tools}
 llm_with_tools = llm.bind_tools(tools)
 
+today_str = datetime.now(SL_TZ).strftime("%Y-%m-%d (%A)")
 system_msg = SystemMessage(
     content=(
-        "You are a University AI Assistant connected to Google Calendar. "
-        "Always call check_today_schedule when the user asks about today's events or schedule. "
+        f"You are a University AI Assistant connected to Google Calendar. Today is {today_str}. "
+        "Use check_today_schedule ONLY when asked about today's schedule. "
+        "Use create_calendar_event when asked to add or schedule an event, converting dates to YYYY-MM-DD and 24-hour HH:MM. "
         "Never print raw JSON examples."
     )
 )
+
+
 
 
 def run_agent(user_input: str):
