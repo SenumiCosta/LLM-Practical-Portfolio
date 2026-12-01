@@ -7,7 +7,7 @@ Individual practical portfolio for **PUSL3205 (Large Language Models and Generat
 | Lab | Topic | Status | Folder |
 |---|---|---|---|
 | Lab 01 | Sentiment Analysis Using Traditional Machine Learning | Completed | [Lab-01-Machine-Learning/](https://www.google.com/search?q=Lab-01-Machine-Learning/) |
-| Lab 02 | LLMs in Everyday Life (Group Activity) | Completed (Live in-class presentation) | — |
+| Lab 02 | LLMs in Everyday Life (Group Activity) | Completed (Live in-class presentation) |
 | Lab 03 | Developing a Tiny Transformer Language Model | Completed | [Lab-03-Tiny-Transformer/](https://www.google.com/search?q=Lab-03-Tiny-Transformer/) |
 | Lab 04 | Fine-Tuning an LLM Using LoRA / QLoRA | Completed | [Lab-04-Fine-Tune/](https://www.google.com/search?q=Lab-04-Fine-Tune/) |
 | Lab 05 | University RAG Pipeline, Advanced Retrieval & Corrective RAG | Completed | [Lab-05-RAG-Pipeline/](https://www.google.com/search?q=Lab-05-RAG-Pipeline/) |

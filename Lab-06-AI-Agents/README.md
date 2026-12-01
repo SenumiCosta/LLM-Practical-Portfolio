@@ -1,5 +1,14 @@
 # Lab 06: Building a Tool-Using AI Agent with Ollama
 
+## Group Activity (Group 3 – Corrective RAG)
+The Corrective RAG (CRAG) extension (`crag/`, `app_crag.py`) and evaluation were started as a group activity and completed outside lecture hours:
+
+| Name | Student ID |
+|---|---|
+| MERINAGE STC | 10967058 |
+| EDIRISINGHE EMPC | 10967059 |
+| MAPATUNA DS | 10965095 |
+
 ## Objective
 
 In this lab I built local tool-using AI agents with Ollama (`llama3.2:3b`) and LangChain across four progressive stages (Parts A–D): Windows desktop automation tools, short-term and SQLite long-term memory, integration with the Lab 05 ChromaDB RAG knowledge base, and Google Calendar API tools using OAuth 2.0.
