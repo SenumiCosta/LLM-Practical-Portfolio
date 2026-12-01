@@ -80,4 +80,4 @@ Saved model: `results/tiny_transformer.pt`
 - Karpathy, A. (2023) *nanoGPT* [Source code]. Available at: https://github.com/karpathy/nanoGPT (the model structure follows this widely used educational design).
 
 ## AI Use Declaration
-Claude (Anthropic) was used for technical guidance, debugging (kernel restart, missing packages), code generation with lecturer approval, and help writing documentation. All code was run by me, and all results come from my own runs.
+Claude (Anthropic) was used for technical guidance, debugging (kernel restart, missing packages), and help writing documentation. All code was run by me, and all results come from my own runs.

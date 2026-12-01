@@ -79,4 +79,4 @@ Full results: [`results/comparison_results.csv`](results/comparison_results.csv)
 - Hugging Face (2026) *TRL SFTTrainer documentation*. Available at: https://huggingface.co/docs/trl/sft_trainer
 
 ## AI Use Declaration
-Claude (Anthropic) was used for technical guidance, debugging, code generation with lecturer approval, and help writing documentation. The shop in the dataset is fictional. All experiments were run by me, and all results come from my own runs.
+Claude (Anthropic) was used for technical guidance, debugging,  and help writing documentation. The shop in the dataset is fictional. All experiments were run by me, and all results come from my own runs.

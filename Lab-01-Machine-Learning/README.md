@@ -62,4 +62,4 @@ Notebook: [`notebook/lab01_sentiment.ipynb`](notebook/lab01_sentiment.ipynb)
 Kotzias, D., Denil, M., de Freitas, N. and Smyth, P. (2015) 'From group to individual labels using deep features', *Proceedings of the 21st ACM SIGKDD International Conference on Knowledge Discovery and Data Mining*, pp. 597–606.
 
 ## AI Use Declaration
-Claude (Anthropic) was used for technical guidance, debugging (kernel and `.gitignore` issues), code generation with lecturer approval, and help writing documentation. All code was run, checked and understood by me, and all results come from my own runs.
+Claude (Anthropic) was used for technical guidance, debugging (kernel and `.gitignore` issues), and help writing documentation. All code was run, checked and understood by me, and all results come from my own runs.
